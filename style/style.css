@@ -624,9 +624,12 @@ footer {
 .footer-right {
   font-size: 0.75rem;
   color: var(--text-faint);
+ 
 }
-.footer-right span {
+.footer-right span a {
   color: var(--ember);
+  text-decoration: none;
+  
 }
 
 /* ─── NAV ─── */
