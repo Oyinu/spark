@@ -669,7 +669,36 @@ nav {
 .nav-links a:hover {
   color: var(--ember);
 }
-
+  .poster-break {
+    position: relative; z-index: 2;
+    width: 100%; overflow: hidden;
+  }
+  .poster-break-inner {
+    position: relative;
+    width: 100%; max-height: 90vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .poster-break-inner img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top;
+    display: block;
+    filter: brightness(0.85) contrast(1.08) saturate(1.1);
+    transition: filter 0.5s ease;
+  }
+  .poster-break-inner:hover img { filter: brightness(0.95) contrast(1.1) saturate(1.18); }
+  .poster-break-inner::before,
+  .poster-break-inner::after {
+    content: ''; position: absolute; left: 0; right: 0; z-index: 2; pointer-events: none;
+  }
+  .poster-break-inner::before {
+    top: 0; height: 22%;
+    background: linear-gradient(to bottom, var(--coal), transparent);
+  }
+  .poster-break-inner::after {
+    bottom: 0; height: 22%;
+    background: linear-gradient(to top, var(--coal), transparent);
+  }
 /* ─── KEYFRAMES ─── */
 @keyframes fadeUp {
   from {

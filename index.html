@@ -1,201 +1,255 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Spark — The First Generation</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spark — The First Generation</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+    <link rel="stylesheet" href="/style/style.css">
+
 </head>
+
 <body>
 
-<canvas id="cursorCanvas"></canvas>
-<canvas id="globalLightningCanvas"></canvas>
+  <canvas id="cursorCanvas"></canvas>
+  <canvas id="globalLightningCanvas"></canvas>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">Spark</div>
-  <ul class="nav-links">
-    <li><a href="#origin">Origin</a></li>
-    <li><a href="#features">Features</a></li>
-    <li><a href="#legacy">Legacy</a></li>
-    <li><a href="#brightflame">What's Next</a></li>
-  </ul>
-</nav>
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Spark</div>
+    <ul class="nav-links">
+      <li><a href="#origin">Origin</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#legacy">Legacy</a></li>
+      <li><a href="#brightflame">What's Next</a></li>
+    </ul>
+  </nav>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <canvas id="heroCanvas"></canvas>
-  <p class="hero-eyebrow">Generation One · The Beginning</p>
-  <h1 class="hero-title">Spark</h1>
-  <p class="hero-subtitle">
-    Before Brightflame ignited the world, there was <em>Spark</em> — the raw, unrefined genesis of everything that followed.
-  </p>
-  <div class="scroll-indicator">
-    <span>Scroll</span>
-    <div class="scroll-line"></div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ORIGIN -->
-<section id="origin">
-  <canvas id="originCanvas"></canvas>
-  <div class="origin">
-    <div class="origin-text fade-in">
-      <p class="section-label">Origin</p>
-      <h2>Where <span>everything</span> began</h2>
-      <p>Spark wasn't engineered in a lab or designed by committee. It was born from necessity — a single point of combustion in the dark, finding its own shape before anyone knew what it would become.</p>
-      <p>Raw, volatile, and alive. Spark carried the blueprint for Brightflame long before Brightflame had a name. Every flaw was a feature. Every limitation, a lesson.</p>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <canvas id="heroCanvas"></canvas>
+    <p class="hero-eyebrow">Generation One · The Beginning</p>
+    <h1 class="hero-title">Spark</h1>
+    <p class="hero-subtitle">
+      Before Brightflame ignited the world, there was <em>Spark</em> — the raw, unrefined genesis of everything that
+      followed.
+    </p>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
     </div>
-    <div class="origin-visual fade-in">
-      <div class="flash-ring"></div>
-      <div class="flash-ring"></div>
-      <div class="flash-ring"></div>
-      <div class="flash-sign">
-        <svg class="flash-svg" viewBox="0 0 100 160" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="boltGrad" x1="50" y1="0" x2="50" y2="160" gradientUnits="userSpaceOnUse">
-              <stop offset="0%"   stop-color="#fff8c0"/>
-              <stop offset="25%"  stop-color="#ffd060"/>
-              <stop offset="60%"  stop-color="#ff8c3a"/>
-              <stop offset="100%" stop-color="#c44a0a"/>
-            </linearGradient>
-            <linearGradient id="boltStroke" x1="50" y1="0" x2="50" y2="160" gradientUnits="userSpaceOnUse">
-              <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.9"/>
-              <stop offset="100%" stop-color="#ff6b1a" stop-opacity="0.3"/>
-            </linearGradient>
-          </defs>
-          <polygon
-            points="60,4 14,88 47,88 40,156 86,67 53,67 60,4"
-            fill="url(#boltGrad)"
-            stroke="url(#boltStroke)"
-            stroke-width="1.5"
-            stroke-linejoin="round"
-          />
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ORIGIN -->
+  <section id="origin">
+    <canvas id="originCanvas"></canvas>
+    <div class="origin">
+      <div class="origin-text fade-in">
+        <p class="section-label">Origin</p>
+        <h2>Where <span>everything</span> began</h2>
+        <p>Spark wasn't engineered in a lab or designed by committee. It was born from necessity — a single point of
+          combustion in the dark, finding its own shape before anyone knew what it would become.</p>
+        <p>Raw, volatile, and alive. Spark carried the blueprint for Brightflame long before Brightflame had a name.
+          Every flaw was a feature. Every limitation, a lesson.</p>
+      </div>
+      <div class="origin-visual fade-in">
+        <div class="flash-ring"></div>
+        <div class="flash-ring"></div>
+        <div class="flash-ring"></div>
+        <div class="flash-sign">
+          <svg class="flash-svg" viewBox="0 0 100 160" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="boltGrad" x1="50" y1="0" x2="50" y2="160" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fff8c0" />
+                <stop offset="25%" stop-color="#ffd060" />
+                <stop offset="60%" stop-color="#ff8c3a" />
+                <stop offset="100%" stop-color="#c44a0a" />
+              </linearGradient>
+              <linearGradient id="boltStroke" x1="50" y1="0" x2="50" y2="160" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#ff6b1a" stop-opacity="0.3" />
+              </linearGradient>
+            </defs>
+            <polygon points="60,4 14,88 47,88 40,156 86,67 53,67 60,4" fill="url(#boltGrad)" stroke="url(#boltStroke)"
+              stroke-width="1.5" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stats-inner">
+      <div class="stat-item fade-in">
+        <div class="stat-number">01</div>
+        <div class="stat-label">First Generation</div>
+      </div>
+      <div class="stat-item fade-in">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Possibilities Unlocked</div>
+      </div>
+      <div class="stat-item fade-in">
+        <div class="stat-number">0→1</div>
+        <div class="stat-label">Nothing to Something</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="features">
+      <div class="features-header fade-in">
+        <p class="section-label" style="justify-content:center">What Spark Was</p>
+        <h2>The Defining Traits</h2>
+        <p>These weren't polished features. They were raw capabilities — instincts forged in the earliest flame.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card fade-in">
+          <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <h3>Ignition</h3>
+          <p>The capacity to start from zero. Spark needed no external catalyst — it generated its own momentum from the
+            void.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 8v4l3 3" />
+          </svg>
+          <h3>Endurance</h3>
+          <p>Sparks that die fast are forgotten. This one persisted — adapting, recalibrating, finding oxygen in the
+            thinnest air.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+          <h3>Resilience</h3>
+          <p>Wind tried to extinguish it. Rain tried to drown it. Spark emerged from every storm hotter than it was
+            before.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path
+              d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
+          </svg>
+          <h3>Structure</h3>
+          <p>Beneath the chaos was architecture. Spark had bones — an underlying logic that Brightflame would later
+            inherit and perfect.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+          </svg>
+          <h3>Community</h3>
+          <p>Spark never burned alone. Early adopters gathered around its warmth, shaping it with their presence and
+            their needs.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+          </svg>
+          <h3>Foundation</h3>
+          <p>Every layer of Brightflame rests on what Spark proved was possible. The prototype that made the masterpiece
+            inevitable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POSTER BREAK -->
+  <div class="divider"></div>
+  <section class="poster-break fade-in">
+    <div class="poster-break-inner">
+      <img src="/assets/spark.jpg" alt="Spark — The Moment You Felt Pulled Toward Something Real" />
+    </div>
+  </section>
+  <div class="divider"></div>
+
+  <!-- TIMELINE -->
+  <section id="legacy" class="timeline-section">
+    <div class="timeline-inner">
+      <div class="timeline-header fade-in">
+        <p class="section-label">Legacy</p>
+        <h2>The Path That Led Here</h2>
+        <p>Spark didn't arrive fully formed. It evolved through moments of clarity, crisis, and discovery — each one
+          leaving a mark.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <p class="timeline-date">Day Zero</p>
+          <h3>First Light</h3>
+          <p>An ember in complete darkness. No roadmap, no guarantee. Just the instinct that something needed to burn.
+          </p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <p class="timeline-date">Early Phase</p>
+          <h3>Learning to Breathe</h3>
+          <p>Spark discovered its own rhythms — when to flare, when to hold. The first experiments in controlled
+            combustion.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <p class="timeline-date">Growth Phase</p>
+          <h3>The First Followers</h3>
+          <p>Others gathered. Not because Spark was perfect, but because it was real — and real warmth is rare in a cold
+            world.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <p class="timeline-date">Maturation</p>
+          <h3>The Blueprint Emerges</h3>
+          <p>From iterations and near-extinctions, a pattern crystallized. Spark had taught itself what it needed to be.
+            The DNA of Brightflame was written.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <p class="timeline-date">The Handoff</p>
+          <h3>Passing the Flame</h3>
+          <p>Spark didn't end. It transferred — every lesson, every scar, every breakthrough — into the architecture of
+            Brightflame. The prototype became the parent.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRIDGE -->
+  <section id="brightflame" class="bridge">
+    <div class="bridge-bg"></div>
+    <div class="bridge-inner">
+      <div class="bridge-tag">What comes next</div>
+      <h2>The Age of <span>Brightflame</span></h2>
+      <p>Spark was the proof of concept. Brightflame is the proof of vision. Built on every lesson Spark endured, it
+        carries the same fire — refined, amplified, and ready to illuminate everything.</p>
+      <a href="#" class="bridge-cta">
+        <span>Explore Brightflame</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7" />
         </svg>
-      </div>
+      </a>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- STATS -->
-<section class="stats">
-  <div class="stats-inner">
-    <div class="stat-item fade-in"><div class="stat-number">01</div><div class="stat-label">First Generation</div></div>
-    <div class="stat-item fade-in"><div class="stat-number">∞</div><div class="stat-label">Possibilities Unlocked</div></div>
-    <div class="stat-item fade-in"><div class="stat-number">0→1</div><div class="stat-label">Nothing to Something</div></div>
-  </div>
-</section>
+  <div class="divider"></div>
+  <footer>
+    <div class="footer-logo">Spark</div>
+    <div class="footer-text">Generation 01 · Before the Flame</div>
+    <div class="footer-right">Predecessor to <span>Brightflame</span></div>
+  </footer>
 
-<!-- FEATURES -->
-<section id="features">
-  <div class="features">
-    <div class="features-header fade-in">
-      <p class="section-label" style="justify-content:center">What Spark Was</p>
-      <h2>The Defining Traits</h2>
-      <p>These weren't polished features. They were raw capabilities — instincts forged in the earliest flame.</p>
-    </div>
-    <div class="features-grid">
-      <div class="feature-card fade-in">
-        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-        <h3>Ignition</h3>
-        <p>The capacity to start from zero. Spark needed no external catalyst — it generated its own momentum from the void.</p>
-      </div>
-      <div class="feature-card fade-in">
-        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-        <h3>Endurance</h3>
-        <p>Sparks that die fast are forgotten. This one persisted — adapting, recalibrating, finding oxygen in the thinnest air.</p>
-      </div>
-      <div class="feature-card fade-in">
-        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <h3>Resilience</h3>
-        <p>Wind tried to extinguish it. Rain tried to drown it. Spark emerged from every storm hotter than it was before.</p>
-      </div>
-      <div class="feature-card fade-in">
-        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
-        <h3>Structure</h3>
-        <p>Beneath the chaos was architecture. Spark had bones — an underlying logic that Brightflame would later inherit and perfect.</p>
-      </div>
-      <div class="feature-card fade-in">
-        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-        <h3>Community</h3>
-        <p>Spark never burned alone. Early adopters gathered around its warmth, shaping it with their presence and their needs.</p>
-      </div>
-      <div class="feature-card fade-in">
-        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-        <h3>Foundation</h3>
-        <p>Every layer of Brightflame rests on what Spark proved was possible. The prototype that made the masterpiece inevitable.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- TIMELINE -->
-<section id="legacy" class="timeline-section">
-  <div class="timeline-inner">
-    <div class="timeline-header fade-in">
-      <p class="section-label">Legacy</p>
-      <h2>The Path That Led Here</h2>
-      <p>Spark didn't arrive fully formed. It evolved through moments of clarity, crisis, and discovery — each one leaving a mark.</p>
-    </div>
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <p class="timeline-date">Day Zero</p>
-        <h3>First Light</h3>
-        <p>An ember in complete darkness. No roadmap, no guarantee. Just the instinct that something needed to burn.</p>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <p class="timeline-date">Early Phase</p>
-        <h3>Learning to Breathe</h3>
-        <p>Spark discovered its own rhythms — when to flare, when to hold. The first experiments in controlled combustion.</p>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <p class="timeline-date">Growth Phase</p>
-        <h3>The First Followers</h3>
-        <p>Others gathered. Not because Spark was perfect, but because it was real — and real warmth is rare in a cold world.</p>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <p class="timeline-date">Maturation</p>
-        <h3>The Blueprint Emerges</h3>
-        <p>From iterations and near-extinctions, a pattern crystallized. Spark had taught itself what it needed to be. The DNA of Brightflame was written.</p>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <p class="timeline-date">The Handoff</p>
-        <h3>Passing the Flame</h3>
-        <p>Spark didn't end. It transferred — every lesson, every scar, every breakthrough — into the architecture of Brightflame. The prototype became the parent.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- BRIDGE -->
-<section id="brightflame" class="bridge">
-  <div class="bridge-bg"></div>
-  <div class="bridge-inner">
-    <div class="bridge-tag">What comes next</div>
-    <h2>The Age of <span>Brightflame</span></h2>
-    <p>Spark was the proof of concept. Brightflame is the proof of vision. Built on every lesson Spark endured, it carries the same fire — refined, amplified, and ready to illuminate everything.</p>
-    <a href="https://brightflame.io/" target="blank" class="bridge-cta">
-      <span>Explore Brightflame</span>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-    </a>
-  </div>
-</section>
-
-<div class="divider"></div>
-<footer>
-  <div class="footer-logo">Spark</div>
-  <div class="footer-text">Generation 01 · Before the Flame</div>
-  <div class="footer-right">Predecessor to <span><a href="https://brightflame.io/" target="_blank">Brightflame</a></span></div>
-</footer>
-<script src="js/script.js"></script>
 </body>
+<script src="/js/script.js"></script>
 </html>
