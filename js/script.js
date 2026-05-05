@@ -250,3 +250,58 @@ const obs=new IntersectionObserver(entries=>{
 },{threshold:.15});
 document.querySelectorAll('.fade-in,.timeline-item').forEach(el=>obs.observe(el));
 document.querySelectorAll('.timeline-item').forEach((el,i)=>{ el.style.transitionDelay=`${i*.12}s`; });
+
+
+(function () {
+  const audio    = document.getElementById('themeAudio');
+  const btn      = document.getElementById('audioPlayBtn');
+  const fill     = document.getElementById('audioFill');
+  const timeEl   = document.getElementById('audioTime');
+  const bars     = document.getElementById('audioBars');
+  const iconPlay = btn.querySelector('.audio-icon-play');
+  const iconPause= btn.querySelector('.audio-icon-pause');
+  const bar      = btn.closest('.hero-audio-player').querySelector('.audio-progress-bar');
+
+  function fmt(s) {
+    const m = Math.floor(s / 60);
+    const sec = Math.floor(s % 60).toString().padStart(2, '0');
+    return m + ':' + sec;
+  }
+
+  btn.addEventListener('click', () => {
+    if (audio.paused) {
+      audio.play();
+      iconPlay.style.display  = 'none';
+      iconPause.style.display = 'block';
+      bars.classList.add('playing');
+    } else {
+      audio.pause();
+      iconPlay.style.display  = 'block';
+      iconPause.style.display = 'none';
+      bars.classList.remove('playing');
+    }
+  });
+
+  audio.addEventListener('timeupdate', () => {
+    if (!audio.duration) return;
+    const pct = (audio.currentTime / audio.duration) * 100;
+    fill.style.width = pct + '%';
+    timeEl.textContent = fmt(audio.currentTime);
+  });
+
+  audio.addEventListener('ended', () => {
+    iconPlay.style.display  = 'block';
+    iconPause.style.display = 'none';
+    bars.classList.remove('playing');
+    fill.style.width = '0%';
+    timeEl.textContent = '0:00';
+  });
+
+  // Click on progress bar to seek
+  bar.addEventListener('click', (e) => {
+    if (!audio.duration) return;
+    const rect = bar.getBoundingClientRect();
+    const pct  = (e.clientX - rect.left) / rect.width;
+    audio.currentTime = pct * audio.duration;
+  });
+})();

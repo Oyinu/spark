@@ -1078,3 +1078,122 @@ nav {
     padding: 2rem 1rem;
   }
 }
+/* ─── HERO AUDIO PLAYER ─── */
+.hero-audio-player {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 2.5rem;
+  padding: 0.9rem 1.4rem;
+  background: rgba(6, 8, 13, 0.6);
+  border: 1px solid rgba(232, 184, 75, 0.25);
+  backdrop-filter: blur(12px);
+  width: fit-content;
+  position: relative;
+  z-index: 10;
+}
+.hero-audio-player::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), var(--ember), transparent);
+}
+
+/* Play/pause button */
+.audio-play-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 184, 75, 0.5);
+  background: rgba(232, 184, 75, 0.1);
+  color: var(--gold);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+.audio-play-btn:hover {
+  background: rgba(232, 184, 75, 0.22);
+  border-color: var(--gold);
+  box-shadow: 0 0 16px rgba(232, 184, 75, 0.3);
+}
+.audio-play-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.audio-play-btn svg polygon {
+  transform: translateX(1px);
+}
+
+/* Track info */
+.audio-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 160px;
+}
+.audio-track-name {
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+}
+.audio-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.audio-progress-bar {
+  flex: 1;
+  height: 2px;
+  background: rgba(255,255,255,0.1);
+  cursor: pointer;
+  position: relative;
+}
+.audio-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(to right, var(--gold), var(--ember));
+  transition: width 0.1s linear;
+  pointer-events: none;
+}
+.audio-time {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Animated bars (visible while playing) */
+.audio-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.audio-bars.playing {
+  opacity: 1;
+}
+.audio-bars span {
+  display: block;
+  width: 3px;
+  background: var(--gold);
+  border-radius: 2px;
+  animation: audioBar 0.8s ease-in-out infinite alternate;
+}
+.audio-bars span:nth-child(1) { height: 8px;  animation-delay: 0s;    }
+.audio-bars span:nth-child(2) { height: 16px; animation-delay: 0.15s; }
+.audio-bars span:nth-child(3) { height: 12px; animation-delay: 0.3s;  }
+.audio-bars span:nth-child(4) { height: 18px; animation-delay: 0.1s;  }
+.audio-bars span:nth-child(5) { height: 9px;  animation-delay: 0.25s; }
+
+@keyframes audioBar {
+  from { transform: scaleY(0.4); opacity: 0.5; }
+  to   { transform: scaleY(1);   opacity: 1;   }
+}
