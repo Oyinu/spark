@@ -269,6 +269,99 @@
 
     </div>
   </section>
+<div class="divider"></div>
+
+<section id="leaderboard" class="leaderboard-section">
+  <div class="leaderboard-inner">
+
+    <!-- Header -->
+    <div class="lb-header fade-in">
+      <p class="section-label">Community</p>
+      <h2>Invite <span>Leaderboard</span></h2>
+      <p>Refer the most members to the Spark Telegram community and claim your place at the top.</p>
+    </div>
+
+    <!-- Register Card -->
+    <div class="lb-register-wrap fade-in" id="lbRegisterWrap">
+      <div class="lb-register-card">
+        <p class="lb-register-title"> Get on the board</p>
+        <p class="lb-register-sub">
+          Enter your Telegram username and your unique Combot invite link to start tracking your referrals.
+        </p>
+        <form class="lb-form" id="lbForm" autocomplete="off">
+          <div class="lb-input-group">
+            <span class="lb-input-prefix">@</span>
+            <input
+              type="text"
+              id="lbUsername"
+              class="lb-input"
+              placeholder="your_telegram_username"
+              maxlength="32"
+              required
+            />
+          </div>
+          <input
+            type="text"
+            id="lbInviteLink"
+            class="lb-input lb-input-full"
+            placeholder="https://t.me/+xxxxxxxxxxxxxx  or  t.me/+xxxxxxxxxxxxxx"
+            required
+          />
+          <button type="submit" class="lb-submit-btn" id="lbSubmitBtn">
+            <span id="lbSubmitText">Join the Race</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </form>
+        <p class="lb-form-msg" id="lbFormMsg"></p>
+      </div>
+    </div>
+
+    <!-- Leaderboard Table -->
+    <div class="lb-board-wrap fade-in">
+
+      <!-- Live badge -->
+      <div class="lb-live-row">
+        <span class="lb-live-dot"></span>
+        <span class="lb-live-label">Live</span>
+        <span class="lb-update-time" id="lbUpdateTime">Updating…</span>
+      </div>
+
+      <!-- Top 3 podium -->
+      <div class="lb-podium" id="lbPodium">
+        <!-- filled by JS -->
+      </div>
+
+      <!-- Full table -->
+      <div class="lb-table-wrap">
+        <table class="lb-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>User</th>
+              <th>Invites</th>
+              <th>Joined</th>
+            </tr>
+          </thead>
+          <tbody id="lbTableBody">
+            <tr class="lb-loading-row">
+              <td colspan="4">
+                <div class="lb-spinner"></div>
+                <span>Loading leaderboard…</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="lb-footer-note">
+        Rankings update automatically · Invite counts pulled live from Combot
+      </p>
+    </div>
+
+  </div>
+</section>
 
   <!-- BRIDGE -->
   <section id="brightflame" class="bridge">
@@ -298,6 +391,8 @@
 
 </body>
 <script src="/js/script.js"></script>
+<script src="./js/leaderboard.js" type="module"></script>
+
 
 
 </html>

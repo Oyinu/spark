@@ -1,0 +1,30 @@
+// firestore.rules
+// Paste this in Firebase Console → Firestore → Rules
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /leaderboard/{userId} {
+      // Anyone can READ the leaderboard (public)
+      allow read: if true;
+
+      // Anyone can CREATE their own entry (registration)
+      // but cannot overwrite an existing one
+      allow create: if !exists(/databases/$(database)/documents/leaderboard/$(userId))
+                    && request.resource.data.keys().hasAll(['username','linkCode','inviteCount','chatId'])
+                    && request.resource.data.username is string
+                    && request.resource.data.username.size() >= 3
+                    && request.resource.data.username.size() <= 32
+                    && request.resource.data.inviteCount is number;
+
+      // Client-side sync: only inviteCount and lastUpdated can be updated
+      // (no Cloud Functions needed — browser polls Combot directly)
+      allow update: if request.resource.data.diff(resource.data).affectedKeys()
+                         .hasOnly(['inviteCount', 'lastUpdated'])
+                    && request.resource.data.inviteCount is number;
+
+      // Nobody can delete entries
+      allow delete: if false;
+    }
+  }
+}

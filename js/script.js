@@ -305,3 +305,4 @@ document.querySelectorAll('.timeline-item').forEach((el,i)=>{ el.style.transitio
     audio.currentTime = pct * audio.duration;
   });
 })();
+
