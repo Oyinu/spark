@@ -31,11 +31,11 @@ const firebaseConfig = {
 
 // ── ❷ YOUR TELEGRAM CHAT ID ──────────────────────────────
 // Found in Combot dashboard URL: combot.org/chat/-1001234567890
-const CHAT_ID = "-1003919479785";
+const CHAT_ID = "-1003919479785 ";
 
-// ── ❸ YOUR COMBOT API KEY ────────────────────────────────
-// Found at combot.org → top-right menu → API
-const COMBOT_API_KEY = "ee948aea-77d6-4049-85c4-1f92eccec599";
+// ── ❸ YOUR CLOUDFLARE WORKER URL ─────────────────────────
+// After deploying worker, paste your worker URL here
+const PROXY_URL = "https://broad-salad-8dfc.iamacelord.workers.dev";
 
 // How often to refresh counts while the page is open (ms)
 const POLL_INTERVAL_MS = 2 * 60 * 1000; // 2 minutes
@@ -86,14 +86,12 @@ function timeNow() {
   return `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
 }
 
-// ── Fetch invite count from Combot ────────────────────────
+// ── Fetch invite count via Cloudflare Worker proxy ───────
 async function fetchInviteCount(linkCode) {
   try {
-    const url = `https://api.combot.org/v5/getInviteLinkDetails`
-      + `?api_key=${COMBOT_API_KEY}`
-      + `&chat_id=${CHAT_ID}`
-      + `&link_code=${encodeURIComponent(linkCode)}`
-      + `&limit=1`;
+    const url = `${PROXY_URL}`
+      + `?chat_id=${encodeURIComponent(CHAT_ID)}`
+      + `&link_code=${encodeURIComponent(linkCode)}`;
 
     const res  = await fetch(url);
     const data = await res.json();
@@ -105,7 +103,7 @@ async function fetchInviteCount(linkCode) {
 
     return data.total ?? (data.joins ? data.joins.length : 0);
   } catch (err) {
-    console.error('Combot fetch error:', err);
+    console.error('Proxy fetch error:', err);
     return null;
   }
 }
