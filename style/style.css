@@ -773,6 +773,13 @@ nav {
   .features-grid {
     grid-template-columns: 1fr;
   }
+  .features-grid .feature-card:nth-child(1),
+  .features-grid .feature-card:nth-child(2),
+  .features-grid .feature-card:nth-child(3),
+  .features-grid .feature-card:nth-child(4),
+  .features-grid .feature-card:nth-child(5) {
+    grid-column: 1 / -1;
+  }
   footer {
     flex-direction: column;
     gap: 1rem;
